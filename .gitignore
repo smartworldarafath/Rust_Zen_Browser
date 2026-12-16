@@ -1,0 +1,24 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+
+# Secrets, keys, and credentials
+.env
+.env.*
+credentials.json
+google-services.json
+local.properties
+*.pem
+*.key
+*.p12
+*.jks
+*secret*
+*token*
+
+# Local runtime & OS files
+state.json
+filters.txt
+.DS_Store
+Thumbs.db
+*.log
