@@ -31,6 +31,7 @@ fn cli_smoke_test_passes() {
     assert_eq!(json["icon_valid"], true);
     assert_eq!(json["folders_supported"], true);
     assert!(json["top_bar_html_bytes"].as_u64().unwrap_or(0) > 1000);
+    assert!(json["settings_html_bytes"].as_u64().unwrap_or(0) > 1000);
 }
 
 #[test]

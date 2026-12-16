@@ -1,4 +1,4 @@
-# Zen-RS (`v0.2.0`)
+# Zen-RS (`v0.3.0`)
 
 A lightweight, pure-Rust (`#![forbid(unsafe_code)]`) Windows browser inspired by [Zen Browser](https://github.com/zen-browser/desktop), built with **Windows WebView2** (`wry` + `tao`), **Zen OKLab 12-stop workspace gradients**, and **`adblock-rust`** privacy shields.
 
@@ -8,10 +8,11 @@ A lightweight, pure-Rust (`#![forbid(unsafe_code)]`) Windows browser inspired by
 
 ## Features
 
-- **Frameless Windows 11 Chrome & Seamless Top Strip:** Custom gradient-matched top bar (`38px`) with window drag/double-click maximize, 8-edge window resizing, procedural concentric Zen taskbar icon, and native-styled Windows 11 caption controls (`─`, `□`, `×`).
+- **Frameless Windows 11 Chrome & Slim 32px Top Strip:** Custom gradient-matched top strip (`32px`) with window drag/double-click maximize, 8-edge window resizing, procedural concentric Zen taskbar icon, monochrome Fluent controls, and native-styled Windows 11 caption buttons (`─`, `□`, `×`).
+- **Zen Windows UI & Frosted Glass Sidebar (`242px` / `54px` Compact):** Translucent glass surfaces, custom thin scrollbars, crisp monochrome thin-stroke inline SVGs, clean domain-on-blur URL bar, and live digital clock on the calm minimalist New Tab page.
+- **Browser Settings (`zen-rs://settings`, `Ctrl+,`):** Accessible via gear icons in both the top strip and sidebar footer—two-column sticky-nav Settings page with animated `.zen-toggle` switches for default search engine, homepage URL, Compact Mode, Ambient Grain, workspace management, Privacy & Shields toggles, and profile reset.
 - **Zen OKLab Theme Studio (`zen-rs://theme`):** 12-stop perceptual OKLab color-space interpolation ported from Zen's `ZenGradientGenerator`, 6 curated presets (`Zen Midnight`, `Zen Paper Light`, etc.), custom angle/two-stop picker, and adjustable SVG fractal-noise ambient grain (`0–100%`).
-- **Vertical Tabs, Compact Mode & Workspaces:** Isolated vertical tab groups (`Personal`, `Work`, `Research`, plus custom workspaces) persisted to `%APPDATA%\zen-rs\state.json`, with `58px` Compact Icon Rail (`Ctrl+Alt+C`) and real website favicons + crisp monogram fallback.
-- **Collapsible Tab Folders & Essentials Grid:** Organize workspace tabs into persisted collapsible folders (`+ Folder`) with smooth CSS accordion transitions, and pin frequently visited sites into the 4-column Essentials grid.
+- **Vertical Tabs, Workspaces & Collapsible Tab Folders:** Isolated vertical tab groups (`Personal`, `Work`, `Research`, plus custom workspaces) persisted to `%APPDATA%\zen-rs\state.json`, collapsible Tab Folders (`+ Folder`), and icon-only frosted Essentials squircles with real website favicons.
 - **Split View (`Ctrl+Alt+S`):** Side-by-side non-overlapping WebView2 panes with active pane indicator (`L | R`), pane swapping (`⇄`), and quick unsplit (`×`).
 - **Zen-Style Animations & Toasts:** `cubic-bezier(0.2, 0.8, 0.2, 1)` transitions, URL bar loading shimmer (`zen-progress-bar-long-load`), tab loading pulse (`zen-progress-bar-pulse`), workspace icon spring bounce (`zen-swipe-add-icon-jump`), URL search focus glow, and slide-up `#zen-urlbar-notification` feedback toasts.
 - **Live Command Search Dropdown (`Ctrl+L` / `Ctrl+K`):** Instant filtering across open tabs, bookmarks, recent history, and quick Zen commands with keyboard navigation.
@@ -24,8 +25,8 @@ A lightweight, pure-Rust (`#![forbid(unsafe_code)]`) Windows browser inspired by
 
 Grab the latest binary or portable archive from **[GitHub Releases](../../releases)**:
 
-- `zen-rs-v0.2.0-windows-x64.exe` — Standalone executable
-- `zen-rs-v0.2.0-windows-x64.zip` — Portable archive (`zen-rs.exe`, `README.md`, `LICENSE`)
+- `zen-rs-v0.3.0-windows-x64.exe` — Standalone executable
+- `zen-rs-v0.3.0-windows-x64.zip` — Portable archive (`zen-rs.exe`, `README.md`, `LICENSE`)
 - `SHA256SUMS.txt` — SHA-256 verification checksums
 
 > **Prerequisite:** Windows 10/11 with Microsoft Edge WebView2 Runtime installed (pre-installed on modern Windows 11 systems).
@@ -45,6 +46,7 @@ Grab the latest binary or portable archive from **[GitHub Releases](../../releas
 | `Ctrl+Shift+C` | Copy active URL to clipboard |
 | `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Zoom In / Zoom Out / Reset Zoom |
 | `Ctrl+R` / `F5` | Reload active page |
+| `Ctrl+,` | Open Browser Settings (`zen-rs://settings`) |
 | `Alt+Left` / `Alt+Right` | Navigate Back / Forward |
 | `F12` | Open WebView2 DevTools |
 

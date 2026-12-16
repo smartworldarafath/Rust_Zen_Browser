@@ -12,9 +12,9 @@ use crate::gradient::{generate_css_gradient, preset_themes, WorkspaceTheme};
 use crate::icon::build_zen_icon;
 use crate::shields::{resolve_omnibox, ShieldsEngine};
 use crate::ui::{
-    bookmarks_html, content_guard_script, history_html, newtab_html, shields_html, sidebar_html,
-    theme_html, top_bar_html, SIDEBAR_COMPACT_WIDTH, SIDEBAR_EXPANDED_WIDTH, SPLIT_GAP,
-    TOP_BAR_HEIGHT,
+    bookmarks_html, content_guard_script, history_html, newtab_html, settings_html, shields_html,
+    sidebar_html, theme_html, top_bar_html, SIDEBAR_COMPACT_WIDTH, SIDEBAR_EXPANDED_WIDTH,
+    SPLIT_GAP, TOP_BAR_HEIGHT,
 };
 use crate::workspace::{default_user_filters_path, EssentialItem, TabFolder, ZenState};
 
@@ -124,6 +124,17 @@ enum IpcAction {
     ZoomOut,
     ZoomReset,
     OpenDevtools,
+    OpenSettings,
+    SetSearchEngine {
+        template: String,
+    },
+    SetHomepage {
+        url: String,
+    },
+    DeleteWorkspace {
+        id: String,
+    },
+    ResetSettings,
     DragWindow,
     DragResize {
         direction: String,
@@ -610,6 +621,7 @@ impl AppState {
             }
             "zen-rs://bookmarks" => bookmarks_html(&self.storage),
             "zen-rs://history" => history_html(&self.storage),
+            "zen-rs://settings" => settings_html(&self.storage, shields),
             _ => newtab_html(&self.storage, shields),
         }
     }
@@ -922,7 +934,9 @@ impl AppState {
             IpcAction::ToggleSplit => self.toggle_split(),
             IpcAction::ToggleCompact => {
                 self.storage.settings.compact_mode = !self.storage.settings.compact_mode;
+                let _ = self.storage.save();
                 self.layout_all();
+                self.refresh_internal_tabs();
                 self.sync_chrome();
             }
             IpcAction::Back => {
@@ -1134,6 +1148,71 @@ impl AppState {
                     tab.webview.open_devtools();
                 }
             }
+            IpcAction::OpenSettings => {
+                self.navigate_active("zen-rs://settings");
+            }
+            IpcAction::SetSearchEngine { template } => {
+                self.storage.set_search_engine(&template);
+                let _ = self.storage.save();
+                self.refresh_internal_tabs();
+                self.show_toast("Search engine saved");
+            }
+            IpcAction::SetHomepage { url } => {
+                self.storage.set_homepage(&url);
+                let _ = self.storage.save();
+                self.refresh_internal_tabs();
+                self.show_toast("Homepage saved");
+            }
+            IpcAction::DeleteWorkspace { id } => {
+                if self.storage.remove_workspace(&id) {
+                    if let Some((l, r)) = self.split_pair {
+                        let l_del = self.tabs.iter().any(|t| t.id == l && t.workspace_id == id);
+                        let r_del = self.tabs.iter().any(|t| t.id == r && t.workspace_id == id);
+                        if l_del || r_del {
+                            self.split_pair = None;
+                        }
+                    }
+                    self.tabs.retain(|t| t.workspace_id != id);
+                    let active_ws = self.storage.active_workspace_id.clone();
+                    if !self
+                        .tabs
+                        .iter()
+                        .any(|t| t.id == self.active_tab_id && t.workspace_id == active_ws)
+                    {
+                        if let Some(existing) = self
+                            .tabs
+                            .iter()
+                            .find(|t| t.workspace_id == active_ws)
+                            .map(|t| t.id)
+                        {
+                            self.active_tab_id = existing;
+                        } else {
+                            self.create_tab(Some("zen-rs://newtab"), true);
+                        }
+                    }
+                    let _ = self.storage.save();
+                    self.layout_all();
+                    self.refresh_internal_tabs();
+                    self.sync_chrome();
+                    self.show_toast("Workspace deleted");
+                } else {
+                    self.show_toast("Cannot delete the last workspace");
+                }
+            }
+            IpcAction::ResetSettings => {
+                self.storage.reset_settings();
+                {
+                    let mut shields = self.shields.borrow_mut();
+                    shields.global_enabled = self.storage.settings.shields_enabled;
+                    shields.https_upgrade = self.storage.settings.https_upgrade;
+                    shields.strip_tracking = self.storage.settings.strip_tracking;
+                }
+                let _ = self.storage.save();
+                self.layout_all();
+                self.refresh_internal_tabs();
+                self.sync_chrome();
+                self.show_toast("Settings reset to defaults");
+            }
             IpcAction::DragWindow => {
                 let _ = self.window.drag_window();
             }
@@ -1192,6 +1271,7 @@ fn internal_title(url: &str) -> String {
         "zen-rs://shields" => "Shields".to_string(),
         "zen-rs://bookmarks" => "Bookmarks".to_string(),
         "zen-rs://history" => "History".to_string(),
+        "zen-rs://settings" => "Settings".to_string(),
         _ => "New Tab".to_string(),
     }
 }

@@ -235,6 +235,44 @@ impl ZenState {
         self.folders.len() != before
     }
 
+    pub fn set_search_engine(&mut self, template: &str) {
+        let trimmed = template.trim();
+        self.settings.search_engine = if trimmed.is_empty() {
+            DEFAULT_SEARCH_TEMPLATE.to_string()
+        } else {
+            trimmed.to_string()
+        };
+    }
+
+    pub fn set_homepage(&mut self, url: &str) {
+        let trimmed = url.trim();
+        self.settings.homepage = if trimmed.is_empty() {
+            "zen-rs://newtab".to_string()
+        } else {
+            trimmed.to_string()
+        };
+    }
+
+    pub fn remove_workspace(&mut self, id: &str) -> bool {
+        if self.workspaces.len() <= 1 {
+            return false;
+        }
+        let before = self.workspaces.len();
+        self.workspaces.retain(|w| w.id != id);
+        if self.workspaces.len() == before {
+            return false;
+        }
+        self.folders.retain(|f| f.workspace_id != id);
+        if self.active_workspace_id == id {
+            self.active_workspace_id = self.workspaces[0].id.clone();
+        }
+        true
+    }
+
+    pub fn reset_settings(&mut self) {
+        self.settings = ZenSettings::default();
+    }
+
     pub fn is_bookmarked(&self, url: &str) -> bool {
         self.bookmarks.iter().any(|b| b.url == url)
     }
@@ -483,5 +521,33 @@ mod tests {
         assert!(reloaded.folders.is_empty());
 
         let _ = fs::remove_file(path);
+    }
+
+    #[test]
+    fn updates_settings_and_removes_workspace() {
+        let path = temp_state_path("settings_ws");
+        let mut state = ZenState::load_from(path);
+        state.set_search_engine("https://www.google.com/search?q=%s");
+        assert_eq!(
+            state.settings.search_engine,
+            "https://www.google.com/search?q=%s"
+        );
+        state.set_homepage("https://zen-browser.app/");
+        assert_eq!(state.settings.homepage, "https://zen-browser.app/");
+
+        let active_id = state.active_workspace_id.clone();
+        assert!(state.remove_workspace(&active_id));
+        assert_eq!(state.workspaces.len(), 2);
+        assert_ne!(state.active_workspace_id, active_id);
+
+        let second_id = state.workspaces[0].id.clone();
+        assert!(state.remove_workspace(&second_id));
+        assert_eq!(state.workspaces.len(), 1);
+        let last_id = state.workspaces[0].id.clone();
+        assert!(!state.remove_workspace(&last_id));
+
+        state.reset_settings();
+        assert_eq!(state.settings.search_engine, DEFAULT_SEARCH_TEMPLATE);
+        assert_eq!(state.settings.homepage, "zen-rs://newtab");
     }
 }

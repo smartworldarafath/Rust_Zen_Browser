@@ -1,6 +1,6 @@
 [package]
 name = "zen-rs"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "Zen Browser-inspired pure-Rust Windows browser powered by WebView2 (wry + tao), Zen OKLab gradients, and adblock-rust"
 license = "MPL-2.0"

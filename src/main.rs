@@ -13,7 +13,8 @@ use serde::Serialize;
 use crate::gradient::{generate_css_gradient, parse_rgb_triple, WorkspaceTheme};
 use crate::shields::{resolve_omnibox, BlockDecision, ShieldsEngine, DEFAULT_SEARCH_TEMPLATE};
 use crate::ui::{
-    bookmarks_html, history_html, newtab_html, shields_html, sidebar_html, theme_html, top_bar_html,
+    bookmarks_html, history_html, newtab_html, settings_html, shields_html, sidebar_html,
+    theme_html, top_bar_html,
 };
 use crate::workspace::ZenState;
 
@@ -79,6 +80,7 @@ struct SmokeTestReport {
     shields_html_bytes: usize,
     bookmarks_html_bytes: usize,
     history_html_bytes: usize,
+    settings_html_bytes: usize,
 }
 
 fn run_check_url(input_url: &str, source: Option<&str>, resource_type: &str) -> CheckUrlReport {
@@ -123,6 +125,7 @@ fn run_smoke_test() -> SmokeTestReport {
 
     let topbar = top_bar_html();
     let sidebar = sidebar_html();
+    let settings_page = settings_html(&state, &engine);
     let icon_valid = icon::build_zen_icon().is_some();
 
     assert!(ad_blocked);
@@ -131,6 +134,7 @@ fn run_smoke_test() -> SmokeTestReport {
     assert_eq!(grad.matches("rgb(").count(), gradient::GRADIENT_STOPS);
     assert!(topbar.contains("__updateTopBar"));
     assert!(sidebar.contains("zen-progress-bar-long-load"));
+    assert!(settings_page.contains("Browser Settings"));
     assert!(icon_valid);
 
     SmokeTestReport {
@@ -157,6 +161,7 @@ fn run_smoke_test() -> SmokeTestReport {
         .len(),
         bookmarks_html_bytes: bookmarks_html(&state).len(),
         history_html_bytes: history_html(&state).len(),
+        settings_html_bytes: settings_page.len(),
     }
 }
 
