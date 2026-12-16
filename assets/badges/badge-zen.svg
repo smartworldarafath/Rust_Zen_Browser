@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="30" viewBox="0 0 184 30" role="img" aria-label="ZEN UI: WINDOWS 11">
+  <defs>
+    <clipPath id="clip_zen"><rect width="184" height="30" rx="8"/></clipPath>
+    <linearGradient id="bg_zen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F76F53"/><stop offset="100%" stop-color="#C026D3"/></linearGradient>
+    <linearGradient id="sh_zen" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.24"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g clip-path="url(#clip_zen)">
+    <rect x="0" y="0" width="84" height="30" fill="#1C1F2A"/>
+    <rect x="84" y="0" width="100" height="30" fill="url(#bg_zen)"/>
+    <rect x="-80" y="0" width="60" height="30" fill="url(#sh_zen)" transform="skewX(-22)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="340 0" dur="4.6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="0.5" y="0.5" width="183" height="29" rx="7.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+  <circle cx="16" cy="15" r="5" fill="none" stroke="#F76F53" stroke-width="2"/>
+  <circle cx="16" cy="15" r="1.8" fill="#F7F3EE"/>
+  <text x="52" y="19" text-anchor="middle" fill="#DCE3F1" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">ZEN UI</text>
+  <text x="134" y="19" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">WINDOWS 11</text>
+</svg>

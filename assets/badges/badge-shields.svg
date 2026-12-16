@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="30" viewBox="0 0 196 30" role="img" aria-label="ADBLOCK: RUST SHIELDS">
+  <defs>
+    <clipPath id="clip_shd"><rect width="196" height="30" rx="8"/></clipPath>
+    <linearGradient id="bg_shd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+    <linearGradient id="sh_shd" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.24"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g clip-path="url(#clip_shd)">
+    <rect x="0" y="0" width="90" height="30" fill="#1C1F2A"/>
+    <rect x="90" y="0" width="106" height="30" fill="url(#bg_shd)"/>
+    <rect x="-80" y="0" width="60" height="30" fill="url(#sh_shd)" transform="skewX(-22)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="350 0" dur="5.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="0.5" y="0.5" width="195" height="29" rx="7.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+  <path d="M16 8l5 2v4.5c0 3.3-2.2 5.6-5 6.8-2.8-1.2-5-3.5-5-6.8V10l5-2Z" fill="#10B981"/>
+  <path d="M14 15l1.5 1.5L18.5 13" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="56" y="19" text-anchor="middle" fill="#DCE3F1" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">ADBLOCK</text>
+  <text x="143" y="19" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">RUST SHIELDS</text>
+</svg>

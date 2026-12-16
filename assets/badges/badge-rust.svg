@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="30" viewBox="0 0 212 30" role="img" aria-label="PURE RUST: FORBID UNSAFE">
+  <defs>
+    <clipPath id="clip_rust"><rect width="212" height="30" rx="8"/></clipPath>
+    <linearGradient id="bg_rust" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EA580C"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+    <linearGradient id="sh_rust" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.24"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g clip-path="url(#clip_rust)">
+    <rect x="0" y="0" width="96" height="30" fill="#1C1F2A"/>
+    <rect x="96" y="0" width="116" height="30" fill="url(#bg_rust)"/>
+    <rect x="-80" y="0" width="60" height="30" fill="url(#sh_rust)" transform="skewX(-22)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="370 0" dur="5.0s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="0.5" y="0.5" width="211" height="29" rx="7.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+  <path d="M12 10h8v6c0 2.8-4 4.5-4 4.5S12 18.8 12 16v-6Z" fill="#EA580C"/>
+  <text x="58" y="19" text-anchor="middle" fill="#DCE3F1" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">PURE RUST</text>
+  <text x="154" y="19" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">FORBID UNSAFE</text>
+</svg>

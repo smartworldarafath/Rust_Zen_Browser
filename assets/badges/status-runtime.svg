@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="22" viewBox="0 0 92 22" role="img" aria-label="WEBVIEW2">
+  <rect x="0.5" y="0.5" width="91" height="21" rx="10.5" fill="#2B2111" stroke="#D29922" stroke-width="1"/>
+  <circle cx="11" cy="11" r="3" fill="#F0B429">
+    <animate attributeName="opacity" values="1;0.42;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="52" y="14.5" text-anchor="middle" fill="#F5C451" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.6">WEBVIEW2</text>
+</svg>

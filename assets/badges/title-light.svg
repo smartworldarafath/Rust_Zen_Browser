@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="56" viewBox="0 0 380 56" role="img" aria-label="Zen-RS">
+  <defs>
+    <linearGradient id="titleLightGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="68%" stop-color="#1F2937"/>
+      <stop offset="100%" stop-color="#E04F33"/>
+    </linearGradient>
+  </defs>
+  <text x="190" y="40" text-anchor="middle" fill="url(#titleLightGrad)" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">Zen-RS</text>
+</svg>

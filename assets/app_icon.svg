@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Zen-RS">
+  <defs>
+    <linearGradient id="zenBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141428"/>
+      <stop offset="100%" stop-color="#1E1024"/>
+    </linearGradient>
+    <radialGradient id="zenGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#F76F53" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F76F53" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="zenCoral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF896F"/>
+      <stop offset="100%" stop-color="#F76F53"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#zenBg)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#zenGlow)"/>
+  <circle cx="64" cy="64" r="38" fill="none" stroke="url(#zenCoral)" stroke-width="6.5" opacity="0.96"/>
+  <circle cx="64" cy="64" r="23.5" fill="none" stroke="#F7F3EE" stroke-width="5.5" opacity="0.95"/>
+  <circle cx="64" cy="64" r="9" fill="#F7F3EE"/>
+</svg>

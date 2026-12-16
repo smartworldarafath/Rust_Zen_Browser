@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Zen-RS v0.3.0 Windows 11 Browser Overview">
+  <defs>
+    <linearGradient id="deskBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09091A"/>
+      <stop offset="48%" stop-color="#131026"/>
+      <stop offset="100%" stop-color="#1D0B1D"/>
+    </linearGradient>
+    <linearGradient id="winSide" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#111126"/>
+      <stop offset="100%" stop-color="#1B0E24"/>
+    </linearGradient>
+    <linearGradient id="winCanvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101024"/>
+      <stop offset="50%" stop-color="#171128"/>
+      <stop offset="100%" stop-color="#221024"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F76F53"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+    <linearGradient id="oklabStrip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#09091D"/>
+      <stop offset="25%" stop-color="#14142E"/>
+      <stop offset="50%" stop-color="#2D1B3B"/>
+      <stop offset="75%" stop-color="#8B3A52"/>
+      <stop offset="100%" stop-color="#F76F53"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="420" rx="18" fill="url(#deskBg)"/>
+  <circle cx="1040" cy="70" r="220" fill="#F76F53" opacity="0.08"/>
+  <circle cx="210" cy="360" r="190" fill="#7C3AED" opacity="0.09"/>
+
+  <!-- Browser Window Frame -->
+  <rect x="34" y="24" width="1132" height="372" rx="14" fill="#101018" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Left Vertical Sidebar (242px scaled) -->
+  <rect x="35" y="25" width="234" height="370" rx="13" fill="url(#winSide)"/>
+  <line x1="269" y1="25" x2="269" y2="395" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- Sidebar Top Actions -->
+  <g fill="none" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round">
+    <rect x="49" y="38" width="13" height="13" rx="2.5"/>
+    <line x1="54" y1="38" x2="54" y2="51"/>
+    <path d="M84 44.5H75m0 0 3.5-3.5M75 44.5l3.5 3.5"/>
+    <path d="M97 44.5h9m0 0-3.5-3.5M106 44.5l-3.5 3.5" opacity="0.45"/>
+    <path d="M214 40a5 5 0 1 1-2-3.8"/>
+    <rect x="234" y="38" width="13" height="12" rx="2"/>
+    <line x1="240.5" y1="38" x2="240.5" y2="50"/>
+  </g>
+
+  <!-- Zen URL Bar -->
+  <rect x="47" y="63" width="210" height="32" rx="9" fill="#000000" fill-opacity="0.34" stroke="#FFFFFF" stroke-opacity="0.11"/>
+  <rect x="57" y="75" width="9" height="7" rx="1.5" fill="none" stroke="#9CA3AF" stroke-width="1.3"/>
+  <path d="M59 75v-2a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#9CA3AF" stroke-width="1.3"/>
+  <text x="74" y="83" fill="#E5E7EB" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500">github.com</text>
+  <circle cx="242" cy="79" r="5" fill="#10B981" fill-opacity="0.22"/>
+  <path d="M240 79l1.4 1.4 2.8-2.8" fill="none" stroke="#34D399" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Frosted Icon-Only Essentials Grid -->
+  <g>
+    <rect x="47" y="106" width="48" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.075" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <circle cx="71" cy="125" r="7" fill="#38BDF8" fill-opacity="0.9"/>
+    <rect x="101" y="106" width="48" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.075" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <circle cx="125" cy="125" r="7" fill="#E5E7EB"/>
+    <rect x="155" y="106" width="48" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.075" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <rect x="172" y="119" width="14" height="12" rx="3" fill="#EF4444"/>
+    <rect x="209" y="106" width="48" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.075" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <circle cx="233" cy="125" r="7" fill="#F97316"/>
+  </g>
+
+  <!-- Workspace Label -->
+  <text x="49" y="164" fill="#E5E7EB" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" opacity="0.82">✦  Personal</text>
+
+  <!-- Collapsible Tab Folder -->
+  <text x="53" y="186" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">▾  Reading List</text>
+  <rect x="57" y="196" width="198" height="29" rx="8" fill="#FFFFFF" fill-opacity="0.13" stroke="#FFFFFF" stroke-opacity="0.09"/>
+  <circle cx="71" cy="210.5" r="5" fill="#F76F53"/>
+  <text x="84" y="214.5" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Zen Browser Desktop</text>
+
+  <!-- Vertical Tabs -->
+  <circle cx="65" cy="242" r="5" fill="#60A5FA"/>
+  <text x="79" y="246" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">crates.io · wry 0.58</text>
+  <circle cx="65" cy="272" r="5" fill="#34D399"/>
+  <text x="79" y="276" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Zen-RS Shields Log</text>
+  <circle cx="65" cy="302" r="5" fill="#A855F7"/>
+  <text x="79" y="306" fill="#C4B5FD" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Private Tab · Docs</text>
+
+  <!-- Sidebar Bottom Workspace Switcher -->
+  <line x1="45" y1="340" x2="259" y2="340" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="52" y="348" width="66" height="24" rx="7" fill="#FFFFFF" fill-opacity="0.14"/>
+  <text x="85" y="364" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600">✦ Space</text>
+  <text x="150" y="364" text-anchor="middle" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">⌘ Work</text>
+  <text x="216" y="364" text-anchor="middle" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">◈ Lab</text>
+
+  <!-- Slim 32px Top Bar -->
+  <rect x="270" y="25" width="895" height="31" fill="url(#winSide)"/>
+  <line x1="270" y1="56" x2="1165" y2="56" stroke="#FFFFFF" stroke-opacity="0.07"/>
+  <circle cx="288" cy="40.5" r="5" fill="#F76F53"/>
+  <text x="301" y="44" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500">New Tab — Zen-RS v0.3.0</text>
+  <rect x="444" y="31" width="52" height="19" rx="9.5" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="470" y="44" text-anchor="middle" fill="#F76F53" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700">L | R</text>
+  <!-- Windows 11 Caption Buttons -->
+  <line x1="1062" y1="40.5" x2="1072" y2="40.5" stroke="#9CA3AF" stroke-width="1.2"/>
+  <rect x="1099" y="36" width="9" height="9" rx="1" fill="none" stroke="#9CA3AF" stroke-width="1.2"/>
+  <path d="M1136 36l8 8m0-8l-8 8" stroke="#D1D5DB" stroke-width="1.3"/>
+
+  <!-- Main Frosted New Tab Showcase Area -->
+  <rect x="270" y="57" width="895" height="338" fill="url(#winCanvas)"/>
+  <text x="717" y="138" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1">Zen-RS</text>
+  <text x="717" y="164" text-anchor="middle" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">Welcome to a calmer internet · Pure-Rust WebView2 Browser (v0.3.0)</text>
+
+  <!-- Centered Frosted Spotlight Search -->
+  <rect x="492" y="186" width="450" height="44" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <circle cx="515" cy="208" r="6" fill="none" stroke="#9CA3AF" stroke-width="1.6"/>
+  <line x1="519.5" y1="212.5" x2="523" y2="216" stroke="#9CA3AF" stroke-width="1.6"/>
+  <text x="534" y="212" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="13">Search the web or press Ctrl+L...</text>
+  <rect x="886" y="194" width="46" height="28" rx="8" fill="url(#accentGrad)"/>
+  <text x="909" y="212" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Go</text>
+
+  <!-- Stat & Feature Cards -->
+  <g>
+    <rect x="352" y="256" width="230" height="66" rx="12" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="372" y="284" fill="#F76F53" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">OKLab 12-Stop</text>
+    <text x="372" y="304" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">ZenGradientGenerator + Grain</text>
+
+    <rect x="602" y="256" width="230" height="66" rx="12" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="622" y="284" fill="#34D399" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">adblock-rust</text>
+    <text x="622" y="304" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Network + Cosmetic Shields</text>
+
+    <rect x="852" y="256" width="230" height="66" rx="12" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="872" y="284" fill="#60A5FA" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Split View &amp; Tabs</text>
+    <text x="872" y="304" fill="#9CA3AF" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Folders, Private Tabs &amp; Settings</text>
+  </g>
+
+  <!-- OKLab Gradient Strip Footer -->
+  <rect x="352" y="340" width="730" height="10" rx="5" fill="url(#oklabStrip)"/>
+  <text x="717" y="370" text-anchor="middle" fill="#6B7280" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">#![forbid(unsafe_code)]  ·  wry 0.58 + tao 0.38  ·  Windows 10 / 11 x64</text>
+</svg>
